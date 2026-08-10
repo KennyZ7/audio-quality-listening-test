@@ -1,6 +1,2 @@
-admin/
-private*
-scores/
-*.csv
-.env*
-.dev.vars*
+*.log
+.DS_Store

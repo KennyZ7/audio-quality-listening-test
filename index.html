@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Controlled Audio Quality Evaluation</title>
+  <title>Reference-Based Audio Comparison</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,7 +13,7 @@
     <div class="topbar__inner">
       <div>
         <span class="eyebrow">Controlled listening study</span>
-        <h1>Audio Quality Evaluation</h1>
+        <h1>Reference-Based Audio Comparison</h1>
       </div>
       <div class="phase-badge" id="phaseBadge">Loading package</div>
     </div>
@@ -23,8 +23,8 @@
     <ol>
       <li data-stage="setup" class="active">1. Setup</li>
       <li data-stage="screen">2. Headphone check</li>
-      <li data-stage="training">3. Training</li>
-      <li data-stage="rating">4. Evaluation</li>
+      <li data-stage="practice">3. Practice</li>
+      <li data-stage="rating">4. Compare</li>
       <li data-stage="submit">5. Submit</li>
     </ol>
   </nav>
@@ -33,7 +33,7 @@
     <section id="unsupported" class="screen" hidden>
       <p class="eyebrow">Unsupported device</p>
       <h2>Use a desktop or laptop</h2>
-      <p>This test requires a current desktop version of Chrome or Edge and stereo headphones. Phones, tablets and loudspeakers are not eligible.</p>
+      <p>This test requires a current desktop version of Chrome or Edge and stereo headphones.</p>
     </section>
 
     <section id="setup" class="screen">
@@ -42,20 +42,20 @@
           <p class="eyebrow">Before you begin</p>
           <h2>Prepare a quiet listening environment</h2>
         </div>
-        <p class="section-note">Allow approximately 25–35 minutes. Keep the same listening level throughout.</p>
+        <p class="section-note">Allow approximately 6–8 minutes. Keep the same playback level throughout.</p>
       </div>
 
       <div class="notice" id="pilotNotice" hidden>
         <strong>Pilot session</strong>
-        <span>This session checks the interface and materials only. Pilot responses are not used in publication results.</span>
+        <span>This session checks the interface and materials only. Pilot responses are not publication evidence.</span>
       </div>
 
       <div class="setup-grid">
         <div class="consent-copy">
           <h3>Study information</h3>
-          <p>You will compare anonymous audio-processing outputs with a real processed reference. Participation is voluntary. You may stop before submission by closing this page.</p>
-          <p>No name, email address, student number or exact date of birth is requested. The submitted record contains an anonymous invitation identifier, broad experience information, equipment information and your ratings.</p>
-          <p>Short excerpts are derived from EGFxSet under CC BY 4.0. The pilot always creates an anonymous CSV backup; when remote submission is enabled, ratings are also stored in a restricted serverless database.</p>
+          <p>You will hear a real processed guitar reference and two anonymous system outputs. For each comparison, choose which output is closer to the reference.</p>
+          <p>Participation is voluntary. No name, email address, student number or IP address is stored. You may stop before submission by closing the page.</p>
+          <p>Short excerpts are derived from EGFxSet under CC BY 4.0. A local CSV backup is downloaded after submission.</p>
         </div>
 
         <form id="setupForm" class="setup-form">
@@ -107,7 +107,6 @@
               <option value="prefer_not">Prefer not to say</option>
             </select>
           </label>
-
           <fieldset>
             <legend>Eligibility and consent</legend>
             <label class="check"><input id="ageCheck" type="checkbox" required> I am 18 years of age or older.</label>
@@ -130,14 +129,14 @@
           <p class="eyebrow">Headphone check</p>
           <h2>Select the quietest interval</h2>
         </div>
-        <p class="section-note">Keep both earpieces on. Do not use loudspeakers or remove one earbud.</p>
+        <p class="section-note">One guided example is followed by three scored trials. All three must be correct.</p>
       </div>
       <div class="screening-workspace">
         <div class="trial-status">
           <span id="screenTrialLabel">Practice</span>
           <strong id="screenScoreLabel">One guided trial</strong>
         </div>
-        <p>Each trial contains three short tones. Play the trial, then choose the interval that sounded quietest.</p>
+        <p>Each trial contains three short tones. Play all intervals, then choose the quietest.</p>
         <button id="playScreenTrial" class="primary">Play three intervals</button>
         <div class="interval-buttons" role="group" aria-label="Choose the quietest interval">
           <button data-choice="0" disabled>Interval 1</button>
@@ -148,52 +147,55 @@
       </div>
     </section>
 
-    <section id="training" class="screen" hidden>
+    <section id="practice" class="screen" hidden>
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Familiarization</p>
-          <h2>Learn the reference and quality range</h2>
+          <p class="eyebrow">Practice comparison</p>
+          <h2>Choose the output closer to the reference</h2>
         </div>
-        <p class="section-note">Listen to every example. These labels are not used in the scored section.</p>
+        <p class="section-note">This example is deliberately clear and is not recorded.</p>
       </div>
-      <div id="trainingButtons" class="training-list"></div>
-      <div class="action-row">
-        <button id="finishTraining" class="primary" disabled>Begin evaluation</button>
-        <span id="trainingStatus" class="status-line">0 examples heard</span>
+      <div class="comparison-workspace compact">
+        <div class="source-strip" id="practiceSources"></div>
+        <div class="transport-row">
+          <button id="practicePlayPause" class="primary">Play selected</button>
+          <button id="practiceStop">Stop</button>
+          <span><span id="practiceCurrent">0.0</span> / <span id="practiceTotal">5.0</span> s</span>
+        </div>
+        <div class="practice-choice" id="practiceChoices"></div>
+        <p id="practiceStatus" class="status-line" aria-live="polite"></p>
       </div>
     </section>
 
     <section id="rating" class="screen" hidden>
       <div class="rating-header">
         <div>
-          <p class="eyebrow" id="itemProgress">Material 1 of 8</p>
-          <h2>Rate overall audio quality</h2>
-          <p>Compare every system with the real wet reference. Switch while the loop is playing to hear the same moment.</p>
+          <p class="eyebrow" id="trialProgress">Comparison 1 of 10</p>
+          <h2>Which output is closer to the real wet reference?</h2>
+          <p>Switch sources while the loop plays. Judge similarity, not which sound you personally prefer.</p>
         </div>
-        <div class="transport">
+        <div class="transport-row compact-transport">
           <button id="playPause" class="primary">Play selected</button>
           <button id="stopAudio">Stop</button>
-          <div class="time-readout"><span id="timeCurrent">0.0</span> / <span id="timeTotal">5.0</span> s</div>
+          <span><span id="timeCurrent">0.0</span> / <span id="timeTotal">5.0</span> s</span>
         </div>
       </div>
-      <div class="reference-row">
-        <button id="selectReference" class="source-button selected">Real wet reference</button>
-        <span>Use this as the quality target. It is not scored.</span>
+      <div class="comparison-workspace">
+        <div class="source-strip" id="comparisonSources"></div>
+        <div class="audition-progress" id="auditionProgress"></div>
+        <div class="preference-scale" id="preferenceScale" role="group" aria-label="Select which output is closer to the reference">
+          <button data-response="-2">A is<br><strong>much closer</strong></button>
+          <button data-response="-1">A is<br><strong>slightly closer</strong></button>
+          <button data-response="0">No meaningful<br><strong>difference</strong></button>
+          <button data-response="1">B is<br><strong>slightly closer</strong></button>
+          <button data-response="2">B is<br><strong>much closer</strong></button>
+        </div>
       </div>
-      <div id="conditionRows" class="condition-list"></div>
       <div class="rating-footer">
-        <button id="previousItem">Previous</button>
+        <button id="previousTrial">Previous</button>
         <span id="ratingStatus" class="status-line" aria-live="polite"></span>
-        <button id="nextItem" class="primary">Next material</button>
+        <button id="nextTrial" class="primary">Next comparison</button>
       </div>
-    </section>
-
-    <section id="breakScreen" class="screen" hidden>
-      <p class="eyebrow">Halfway point</p>
-      <h2>Take a short listening break</h2>
-      <p>Rest for about two minutes before continuing. Leave your headphones connected and keep the playback level unchanged.</p>
-      <div class="break-clock" id="breakClock">02:00</div>
-      <button id="continueAfterBreak" class="primary" disabled>Continue evaluation</button>
     </section>
 
     <section id="submit" class="screen" hidden>
@@ -202,12 +204,12 @@
           <p class="eyebrow">Submission</p>
           <h2>Review and submit</h2>
         </div>
-        <p class="section-note">All 56 ratings are complete. Submitting consumes your invitation code.</p>
+        <p class="section-note">Ten anonymous pairwise responses are complete.</p>
       </div>
       <div class="submission-summary" id="submissionSummary"></div>
       <div class="action-row">
-        <button id="returnToRatings">Return to ratings</button>
-        <button id="submitScores" class="primary">Submit anonymous ratings</button>
+        <button id="returnToRatings">Return to comparisons</button>
+        <button id="submitScores" class="primary">Submit anonymous responses</button>
       </div>
       <p id="submitStatus" class="status-line" aria-live="polite"></p>
       <div id="receipt" class="receipt" hidden></div>
@@ -221,6 +223,6 @@
 
   <script src="manifest.js"></script>
   <script src="runtime-config.js"></script>
-  <script src="mushra_app.js"></script>
+  <script src="pairwise_app.js"></script>
 </body>
 </html>

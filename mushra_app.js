@@ -401,9 +401,11 @@
     const payload = submissionPayload();
     $("submitScores").disabled = true; $("submitStatus").textContent = "Submitting…";
     let receipt;
+    let localBackupOnly = false;
     try {
       if (!runtime.submission_endpoint) {
         if (manifest.phase !== "pilot") throw new Error("Formal submission service is not configured.");
+        localBackupOnly = true;
         const localId = `LOCAL-PILOT-${Date.now().toString(36).toUpperCase()}`;
         receipt = { submission_id: localId, receipt_sha256: "LOCAL_BACKUP_ONLY", accepted_at: new Date().toISOString() };
       } else {
@@ -413,9 +415,11 @@
         receipt = body;
       }
       downloadBackup(payload, receipt);
-      $("submitStatus").textContent = "Submission accepted. A CSV backup has been downloaded.";
+      $("submitStatus").textContent = localBackupOnly
+        ? "Pilot ratings were saved only to the downloaded CSV; they were not uploaded. Send the CSV to the study administrator."
+        : "Submission accepted. A CSV backup has been downloaded.";
       $("receipt").hidden = false;
-      $("receipt").textContent = `Receipt: ${receipt.submission_id} · ${receipt.receipt_sha256}`;
+      $("receipt").textContent = `${localBackupOnly ? "Local backup" : "Receipt"}: ${receipt.submission_id} · ${receipt.receipt_sha256}`;
       localStorage.removeItem(storageKey);
     } catch (error) {
       downloadBackup(payload, { submission_id: "UNSUBMITTED-BACKUP", receipt_sha256: "NOT_ACCEPTED" });

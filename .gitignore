@@ -1,0 +1,6 @@
+admin/
+private*
+scores/
+*.csv
+.env*
+.dev.vars*

@@ -1,187 +1,258 @@
 {
-  "schema_version": 1,
-  "test_type": "reference_based_pairwise",
-  "package_id": "causalfx-pairwise-pilot-v1",
-  "phase": "pilot",
-  "reportable": false,
-  "consent_version": "causalfx-pairwise-consent-v1",
-  "attribute": "Similarity to the real wet reference",
-  "sample_rate": 48000,
+  "claim_boundary": "This static appendix is not a listening test and does not establish perceptual equivalence, listener preference, or subjective non-inferiority.",
+  "collects_participant_data": false,
+  "condition_order": [
+    "dry",
+    "real_wet",
+    "t0",
+    "c1",
+    "d1",
+    "a1"
+  ],
+  "dataset": {
+    "license": "CC BY 4.0",
+    "name": "EGFxSet",
+    "source": "https://zenodo.org/records/7044411"
+  },
   "duration_seconds": 5.0,
-  "minimum_audition_ms": 1500,
-  "headphone_screen": {
-    "trials": 3,
-    "minimum_correct": 3,
-    "method": "three-trial screening adapted from Woods et al."
-  },
-  "practice": {
-    "reference": "audio/PRACTICE/reference.wav",
-    "options": [
-      {
-        "condition_code": "AC933CB5",
-        "audio": "audio/PRACTICE/AC933CB5.wav"
+  "items": [
+    {
+      "common_gain": 1.0,
+      "conditions": {
+        "a1": "audio/E01/a1.wav",
+        "c1": "audio/E01/c1.wav",
+        "d1": "audio/E01/d1.wav",
+        "dry": "audio/E01/dry.wav",
+        "real_wet": "audio/E01/real_wet.wav",
+        "t0": "audio/E01/t0.wav"
       },
-      {
-        "condition_code": "6773AD76",
-        "audio": "audio/PRACTICE/6773AD76.wav"
-      }
-    ],
-    "closer_condition_code": "AC933CB5"
-  },
-  "materials": [
-    {
-      "material_id": "M01",
-      "reference": "audio/M01/reference.wav",
-      "options": [
-        {
-          "condition_code": "7ED1AE7E",
-          "audio": "audio/M01/7ED1AE7E.wav"
-        },
-        {
-          "condition_code": "2FF7DB75",
-          "audio": "audio/M01/2FF7DB75.wav"
-        }
-      ]
+      "effect_family": "distortion",
+      "effect_id": "BluesDriver",
+      "item_id": "E01",
+      "performance_take_key": "6-17",
+      "source_manifest_id": "egfx_pair_001091"
     },
     {
-      "material_id": "M02",
-      "reference": "audio/M02/reference.wav",
-      "options": [
-        {
-          "condition_code": "2E20028C",
-          "audio": "audio/M02/2E20028C.wav"
-        },
-        {
-          "condition_code": "272FCF70",
-          "audio": "audio/M02/272FCF70.wav"
-        }
-      ]
+      "common_gain": 0.9832030311148532,
+      "conditions": {
+        "a1": "audio/E02/a1.wav",
+        "c1": "audio/E02/c1.wav",
+        "d1": "audio/E02/d1.wav",
+        "dry": "audio/E02/dry.wav",
+        "real_wet": "audio/E02/real_wet.wav",
+        "t0": "audio/E02/t0.wav"
+      },
+      "effect_family": "modulation",
+      "effect_id": "Chorus",
+      "item_id": "E02",
+      "performance_take_key": "2-14",
+      "source_manifest_id": "egfx_pair_003341"
     },
     {
-      "material_id": "M03",
-      "reference": "audio/M03/reference.wav",
-      "options": [
-        {
-          "condition_code": "F9234647",
-          "audio": "audio/M03/F9234647.wav"
-        },
-        {
-          "condition_code": "9798D6FB",
-          "audio": "audio/M03/9798D6FB.wav"
-        }
-      ]
+      "common_gain": 1.0,
+      "conditions": {
+        "a1": "audio/E03/a1.wav",
+        "c1": "audio/E03/c1.wav",
+        "d1": "audio/E03/d1.wav",
+        "dry": "audio/E03/dry.wav",
+        "real_wet": "audio/E03/real_wet.wav",
+        "t0": "audio/E03/t0.wav"
+      },
+      "effect_family": "clean",
+      "effect_id": "Clean",
+      "item_id": "E03",
+      "performance_take_key": "5-7",
+      "source_manifest_id": "egfx_pair_000527"
     },
     {
-      "material_id": "M04",
-      "reference": "audio/M04/reference.wav",
-      "options": [
-        {
-          "condition_code": "A4D6F0F9",
-          "audio": "audio/M04/A4D6F0F9.wav"
-        },
-        {
-          "condition_code": "A69D4C54",
-          "audio": "audio/M04/A69D4C54.wav"
-        }
-      ]
+      "common_gain": 0.9862108676345666,
+      "conditions": {
+        "a1": "audio/E04/a1.wav",
+        "c1": "audio/E04/c1.wav",
+        "d1": "audio/E04/d1.wav",
+        "dry": "audio/E04/dry.wav",
+        "real_wet": "audio/E04/real_wet.wav",
+        "t0": "audio/E04/t0.wav"
+      },
+      "effect_family": "delay",
+      "effect_id": "DigitalDelay",
+      "item_id": "E04",
+      "performance_take_key": "4-1",
+      "source_manifest_id": "egfx_pair_005153"
     },
     {
-      "material_id": "M05",
-      "reference": "audio/M05/reference.wav",
-      "options": [
-        {
-          "condition_code": "95BDC0E2",
-          "audio": "audio/M05/95BDC0E2.wav"
-        },
-        {
-          "condition_code": "1D003755",
-          "audio": "audio/M05/1D003755.wav"
-        }
-      ]
+      "common_gain": 0.986651889996379,
+      "conditions": {
+        "a1": "audio/E05/a1.wav",
+        "c1": "audio/E05/c1.wav",
+        "d1": "audio/E05/d1.wav",
+        "dry": "audio/E05/dry.wav",
+        "real_wet": "audio/E05/real_wet.wav",
+        "t0": "audio/E05/t0.wav"
+      },
+      "effect_family": "modulation",
+      "effect_id": "Flanger",
+      "item_id": "E05",
+      "performance_take_key": "4-16",
+      "source_manifest_id": "egfx_pair_003780"
     },
     {
-      "material_id": "M06",
-      "reference": "audio/M06/reference.wav",
-      "options": [
-        {
-          "condition_code": "6CFD359A",
-          "audio": "audio/M06/6CFD359A.wav"
-        },
-        {
-          "condition_code": "A11E71F9",
-          "audio": "audio/M06/A11E71F9.wav"
-        }
-      ]
+      "common_gain": 0.9800296744748731,
+      "conditions": {
+        "a1": "audio/E06/a1.wav",
+        "c1": "audio/E06/c1.wav",
+        "d1": "audio/E06/d1.wav",
+        "dry": "audio/E06/dry.wav",
+        "real_wet": "audio/E06/real_wet.wav",
+        "t0": "audio/E06/t0.wav"
+      },
+      "effect_family": "reverb",
+      "effect_id": "HallReverb",
+      "item_id": "E06",
+      "performance_take_key": "3-8",
+      "source_manifest_id": "egfx_pair_007450"
     },
     {
-      "material_id": "M07",
-      "reference": "audio/M07/reference.wav",
-      "options": [
-        {
-          "condition_code": "926E082E",
-          "audio": "audio/M07/926E082E.wav"
-        },
-        {
-          "condition_code": "DE75E4CD",
-          "audio": "audio/M07/DE75E4CD.wav"
-        }
-      ]
+      "common_gain": 0.9857607830605479,
+      "conditions": {
+        "a1": "audio/E07/a1.wav",
+        "c1": "audio/E07/c1.wav",
+        "d1": "audio/E07/d1.wav",
+        "dry": "audio/E07/dry.wav",
+        "real_wet": "audio/E07/real_wet.wav",
+        "t0": "audio/E07/t0.wav"
+      },
+      "effect_family": "modulation",
+      "effect_id": "Phaser",
+      "item_id": "E07",
+      "performance_take_key": "3-12",
+      "source_manifest_id": "egfx_pair_004443"
     },
     {
-      "material_id": "M08",
-      "reference": "audio/M08/reference.wav",
-      "options": [
-        {
-          "condition_code": "8D89D098",
-          "audio": "audio/M08/8D89D098.wav"
-        },
-        {
-          "condition_code": "3339D938",
-          "audio": "audio/M08/3339D938.wav"
-        }
-      ]
+      "common_gain": 1.0,
+      "conditions": {
+        "a1": "audio/E08/a1.wav",
+        "c1": "audio/E08/c1.wav",
+        "d1": "audio/E08/d1.wav",
+        "dry": "audio/E08/dry.wav",
+        "real_wet": "audio/E08/real_wet.wav",
+        "t0": "audio/E08/t0.wav"
+      },
+      "effect_family": "reverb",
+      "effect_id": "PlateReverb",
+      "item_id": "E08",
+      "performance_take_key": "2-21",
+      "source_manifest_id": "egfx_pair_007972"
+    },
+    {
+      "common_gain": 0.9840832741885999,
+      "conditions": {
+        "a1": "audio/E09/a1.wav",
+        "c1": "audio/E09/c1.wav",
+        "d1": "audio/E09/d1.wav",
+        "dry": "audio/E09/dry.wav",
+        "real_wet": "audio/E09/real_wet.wav",
+        "t0": "audio/E09/t0.wav"
+      },
+      "effect_family": "distortion",
+      "effect_id": "RAT",
+      "item_id": "E09",
+      "performance_take_key": "5-21",
+      "source_manifest_id": "egfx_pair_002590"
+    },
+    {
+      "common_gain": 0.9838287727971956,
+      "conditions": {
+        "a1": "audio/E10/a1.wav",
+        "c1": "audio/E10/c1.wav",
+        "d1": "audio/E10/d1.wav",
+        "dry": "audio/E10/dry.wav",
+        "real_wet": "audio/E10/real_wet.wav",
+        "t0": "audio/E10/t0.wav"
+      },
+      "effect_family": "reverb",
+      "effect_id": "SpringReverb",
+      "item_id": "E10",
+      "performance_take_key": "5-18",
+      "source_manifest_id": "egfx_pair_008451"
+    },
+    {
+      "common_gain": 0.986454410940803,
+      "conditions": {
+        "a1": "audio/E11/a1.wav",
+        "c1": "audio/E11/c1.wav",
+        "d1": "audio/E11/d1.wav",
+        "dry": "audio/E11/dry.wav",
+        "real_wet": "audio/E11/real_wet.wav",
+        "t0": "audio/E11/t0.wav"
+      },
+      "effect_family": "delay",
+      "effect_id": "SweepEcho",
+      "item_id": "E11",
+      "performance_take_key": "1-18",
+      "source_manifest_id": "egfx_pair_006565"
+    },
+    {
+      "common_gain": 0.9814361296285617,
+      "conditions": {
+        "a1": "audio/E12/a1.wav",
+        "c1": "audio/E12/c1.wav",
+        "d1": "audio/E12/d1.wav",
+        "dry": "audio/E12/dry.wav",
+        "real_wet": "audio/E12/real_wet.wav",
+        "t0": "audio/E12/t0.wav"
+      },
+      "effect_family": "delay",
+      "effect_id": "TapeEcho",
+      "item_id": "E12",
+      "performance_take_key": "3-14",
+      "source_manifest_id": "egfx_pair_006055"
+    },
+    {
+      "common_gain": 0.9839176743317072,
+      "conditions": {
+        "a1": "audio/E13/a1.wav",
+        "c1": "audio/E13/c1.wav",
+        "d1": "audio/E13/d1.wav",
+        "dry": "audio/E13/dry.wav",
+        "real_wet": "audio/E13/real_wet.wav",
+        "t0": "audio/E13/t0.wav"
+      },
+      "effect_family": "distortion",
+      "effect_id": "TubeScreamer",
+      "item_id": "E13",
+      "performance_take_key": "2-20",
+      "source_manifest_id": "egfx_pair_001968"
     }
   ],
-  "trials": [
-    {
-      "trial_id": "T01",
-      "material_id": "M01"
+  "model_selection": {
+    "A1": {
+      "checkpoint_sha256": "36e6b3ae69ecbaeef43557c064fa1d610549220ae4569c16d9ba17b474349ccd",
+      "rule": "minimum validation score across seeds 41, 42, and 43",
+      "seed": 43,
+      "validation_score": 0.06360560955152662
     },
-    {
-      "trial_id": "T02",
-      "material_id": "M02"
+    "C1": {
+      "checkpoint_sha256": "4d895683faaf8c8e4cf12a2de540840bb10500144927f5c0bd03efbbe5e9491d",
+      "rule": "minimum validation score across seeds 41, 42, and 43",
+      "seed": 41,
+      "validation_score": 0.07613743720778585
     },
-    {
-      "trial_id": "T03",
-      "material_id": "M03"
+    "D1": {
+      "checkpoint_sha256": "b19eb006f9758ffb144611abd7b65c3e6f1bdfbbbd7c641d47cbad421bd49005",
+      "rule": "minimum validation score across seeds 41, 42, and 43",
+      "seed": 42,
+      "validation_score": 0.06309186494396342
     },
-    {
-      "trial_id": "T04",
-      "material_id": "M04"
-    },
-    {
-      "trial_id": "T05",
-      "material_id": "M05"
-    },
-    {
-      "trial_id": "T06",
-      "material_id": "M06"
-    },
-    {
-      "trial_id": "T07",
-      "material_id": "M07"
-    },
-    {
-      "trial_id": "T08",
-      "material_id": "M08"
-    },
-    {
-      "trial_id": "T09",
-      "material_id": "M02"
-    },
-    {
-      "trial_id": "T10",
-      "material_id": "M07"
+    "T0": {
+      "checkpoint_sha256": "5ab0baf82504495f3bf4fdeed6cdf66907f4ba0dc595e622078fea62f2ca450b",
+      "rule": "minimum validation score across seeds 41, 42, and 43",
+      "seed": 43,
+      "validation_score": 0.10139597713883206
     }
-  ]
+  },
+  "package_id": "causalfx-qualitative-audio-appendix-v1",
+  "purpose": "qualitative_inspection_only",
+  "sample_rate": 48000,
+  "schema_version": 1
 }
